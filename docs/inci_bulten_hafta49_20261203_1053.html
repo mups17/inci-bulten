@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İnci Holding — Hafta 49 Teknoloji Bülteni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Palette — sıcak koyu, kırmızı aksan */
+  --bg:#0D0B0A;--s1:#131110;--s2:#1A1816;--s3:#222;
+  --b1:#242120;--b2:#2E2B29;--b3:#3D3A37;
+  --red:#922020;--red2:#C0392B;--red-dim:rgba(146,32,32,.12);
+  --text:#EDE5DA;--t2:#9C9189;--t3:#5C534C;--t4:#302C2A;
+  --green:#2E9E68;--amber:#D4841A;--blue:#3A7FBF;
+  --num-font:400 13px/1 'Outfit',sans-serif;
+}
+html,body{min-height:100%;background:var(--bg);color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:14px;line-height:1.55;
+  font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px}
+
+/* ── HERO ── */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 20% 50%,#1A0A0A 0%,var(--bg) 70%);
+  border-bottom:1px solid var(--b1);padding:52px 64px 44px;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 75% 30%, rgba(146,32,32,.07) 0%, transparent 55%),
+    repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(146,32,32,.04) 59px,rgba(146,32,32,.04) 60px),
+    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(146,32,32,.04) 59px,rgba(146,32,32,.04) 60px);
+  pointer-events:none;
+}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
+.logo-group{display:flex;align-items:center;gap:16px}
+.logo-mark{width:4px;height:52px;background:linear-gradient(180deg,var(--red2),var(--red));border-radius:2px;flex-shrink:0}
+.logo-text{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;letter-spacing:3px;color:#FFF;line-height:1.1}
+.logo-sub{font-size:10px;color:var(--t3);letter-spacing:4px;text-transform:uppercase;margin-top:5px;font-weight:500}
+.hero-meta{text-align:right;position:relative;z-index:1}
+.hero-week{font-family:'Playfair Display',serif;font-size:48px;font-weight:800;font-style:italic;
+  color:rgba(146,32,32,.25);line-height:1;letter-spacing:-1px}
+.hero-date{font-size:11px;color:var(--t3);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+
+/* ── KPI STRIP ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--b1);border-bottom:1px solid var(--b1)}
+.kpi{background:var(--s1);padding:20px 22px}
+.kpi-lbl{font-size:9px;color:var(--t3);letter-spacing:2.5px;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.kpi-val{font-size:28px;font-weight:300;line-height:1;letter-spacing:-1px}
+.kpi-sub{font-size:10px;color:var(--t3);margin-top:4px;font-weight:400}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1320px;margin:0 auto;padding:0 36px}
+.main-grid{display:grid;grid-template-columns:1fr 300px;gap:40px;padding:36px 0}
+
+/* ── TABS ── */
+.tab-bar{display:flex;gap:0;border-bottom:1px solid var(--b1);margin-bottom:28px}
+.tbtn{background:none;border:none;color:var(--t3);padding:11px 22px;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;
+  text-transform:uppercase;border-bottom:2px solid transparent;transition:all .2s}
+.tbtn:hover{color:var(--t2)}
+.tbtn.on{color:var(--text);border-bottom-color:var(--red2)}
+
+/* ── CONTROLS ── */
+.controls{display:flex;gap:10px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.ctrl-input{background:var(--s2);border:1px solid var(--b2);color:var(--text);
+  padding:9px 16px;border-radius:4px;font-family:'Outfit',sans-serif;
+  font-size:13px;width:220px;outline:none;transition:border-color .2s;font-weight:400}
+.ctrl-input:focus{border-color:var(--red2)}
+.ctrl-input::placeholder{color:var(--t3)}
+.ctrl-sel{background:var(--s2);border:1px solid var(--b2);color:var(--t2);
+  padding:9px 14px;border-radius:4px;font-family:'Outfit',sans-serif;
+  font-size:13px;outline:none;cursor:pointer}
+.ctrl-sel:focus{border-color:var(--red2)}
+.count-pill{font-size:11px;color:var(--t3);letter-spacing:1px;text-transform:uppercase;font-weight:600;
+  padding:6px 14px;background:var(--s2);border-radius:4px;border:1px solid var(--b1)}
+
+/* ── CARDS ── */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:6px;
+  margin-bottom:10px;overflow:hidden;transition:border-color .25s,box-shadow .25s;
+  animation:fu .4s ease both}
+.card:hover{border-color:var(--b3);box-shadow:0 4px 24px rgba(0,0,0,.35)}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card-inner{display:flex;align-items:stretch}
+.card-accent{width:3px;flex-shrink:0;border-radius:6px 0 0 0}
+.card-body{flex:1;padding:16px 20px;min-width:0}
+.card-title{font-size:14px;font-weight:600;line-height:1.5;margin-bottom:7px;
+  display:block;color:var(--text);transition:color .2s}
+.card-title:hover{color:#FFF}
+.card-desc{font-size:12px;color:var(--t2);line-height:1.7;margin-bottom:12px;font-weight:400}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.comptag{border:1px solid;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:600;
+  background:rgba(255,255,255,.03);letter-spacing:.3px;text-transform:uppercase}
+.kwtag{background:var(--s2);color:var(--t3);border:1px solid var(--b2);
+  border-radius:20px;padding:2px 9px;font-size:10px;font-weight:400}
+.sectag{background:#1C0808;color:#E05252;border:1px solid #3A1010;
+  border-radius:20px;padding:3px 10px;font-size:10px;font-weight:500}
+.trltag{background:#0C1620;color:#5B9FD4;border:1px solid #1A3050;
+  border-radius:20px;padding:3px 10px;font-size:10px;font-weight:500;cursor:help}
+.card-score{flex-shrink:0;padding:16px 20px;text-align:right;border-left:1px solid var(--b1);
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-width:84px;gap:5px}
+.score-num{font-size:30px;font-weight:300;line-height:1;letter-spacing:-1.5px}
+.score-lbl{font-size:9px;color:var(--t3);letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.score-bar{width:56px;height:2px;background:var(--b2);border-radius:2px;overflow:hidden}
+.score-fill{height:100%;border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.conf-lbl{font-size:10px;font-weight:500;color:var(--t3)}
+.card-foot{display:flex;justify-content:space-between;padding:8px 20px;
+  background:var(--s2);font-size:11px;color:var(--t3);border-top:1px solid var(--b1);font-weight:400}
+
+.hidden{display:none!important}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:16px}
+.side-box{background:var(--s1);border:1px solid var(--b1);border-radius:6px;overflow:hidden}
+.side-head{padding:13px 18px;border-bottom:1px solid var(--b1);font-size:9px;color:var(--t3);
+  letter-spacing:2.5px;text-transform:uppercase;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center}
+.clear-btn{color:var(--red2);cursor:pointer;font-size:10px;font-weight:500;letter-spacing:.5px;transition:color .2s}
+.clear-btn:hover{color:#E05252}
+.side-body{padding:10px 0}
+.pill-sector-name{font-size:12px;font-weight:500;display:block}
+.pill-companies{font-size:10px;color:var(--t4);display:block;margin-top:2px;font-style:italic}
+.filt-pill{display:flex;align-items:center;justify-content:space-between;
+  padding:8px 16px;cursor:pointer;transition:all .15s;
+  font-size:12px;color:var(--t3);border-left:2px solid transparent}
+.filt-pill:hover{background:var(--s2);color:var(--t2)}
+.filt-pill.on{border-left-color:var(--red2);background:var(--red-dim);color:var(--text);font-weight:500}
+.filt-cnt{font-size:11px;color:var(--t4);font-weight:600}
+.filt-pill.on .filt-cnt{color:var(--t2)}
+
+/* ── CHART BOXES ── */
+.chart-box{padding:16px}
+.kw-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.kw-label{font-size:11px;color:var(--t2);width:108px;flex-shrink:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.kw-track{flex:1;height:3px;background:var(--b2);border-radius:2px;overflow:hidden}
+.kw-fill{height:100%;background:var(--red2);border-radius:2px;transition:width .4s}
+.kw-cnt{font-size:11px;color:var(--t3);font-weight:600;width:20px;text-align:right}
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut-svg{width:96px;height:96px;flex-shrink:0}
+.donut-legend{flex:1}
+.donut-leg-row{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.donut-leg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.donut-leg-name{font-size:11px;color:var(--t2);flex:1;font-weight:400}
+.donut-leg-pct{font-size:11px;color:var(--t3);font-weight:600}
+
+/* ── SEKTÖR TABLOSU ── */
+.sector-block{margin-bottom:28px}
+.sector-hdr{display:flex;align-items:center;gap:10px;padding:11px 16px;
+  border-radius:6px 6px 0 0;background:var(--s2);border:1px solid var(--b1);border-bottom:none}
+.sector-hdr-name{font-size:13px;font-weight:600;flex:1;letter-spacing:.2px}
+.sector-badge{border-radius:20px;padding:2px 11px;font-size:11px;font-weight:700;color:#FFF}
+.stbl{width:100%;border-collapse:collapse;font-size:12px;border:1px solid var(--b1);border-top:none;border-radius:0 0 6px 6px;overflow:hidden}
+.stbl th{background:var(--s2);color:var(--t3);padding:8px 12px;text-align:left;font-weight:600;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--b1)}
+.stbl td{padding:9px 12px;border-bottom:1px solid var(--b1);color:var(--t2)}
+.stbl tr:last-child td{border-bottom:none}
+.stbl tr:hover td{background:var(--s2);color:var(--text)}
+.stbl td a:hover{color:#FFF}
+
+/* ── GÜVENLİK ── */
+.sec-card{background:var(--s1);border:1px solid var(--b2);border-left:3px solid #C0392B;
+  border-radius:6px;padding:14px 18px;margin-bottom:9px}
+.cve-tag{background:#1C0808;color:#E05252;border:1px solid #3A1010;
+  border-radius:20px;padding:2px 10px;font-size:10px;font-weight:600;
+  display:inline-block;margin-bottom:6px;letter-spacing:.5px}
+.sec-title{font-size:13px;font-weight:600;color:var(--text);display:block;margin-bottom:4px}
+.sec-title:hover{color:#FFF}
+.sec-meta{font-size:11px;color:var(--t3);font-weight:400}
+
+/* ── BÜLTEN DIŞI ── */
+.um-row{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--b1)}
+.um-row:last-child{border-bottom:none}
+.um-title{flex:1;font-size:12px;color:var(--t2);font-weight:400}
+.um-title:hover{color:var(--text)}
+.um-src{font-size:10px;color:var(--t4);white-space:nowrap;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.empty{text-align:center;padding:80px 20px;color:var(--t4)}
+.empty-icon{font-size:36px;opacity:.25;margin-bottom:14px}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--b1);padding:22px 36px;display:flex;justify-content:space-between;
+  align-items:center;background:var(--s1);margin-top:48px}
+.footer-l{font-size:11px;color:var(--t4);font-weight:500;letter-spacing:.3px}
+.footer-r{font-size:11px;color:var(--t4)}
+
+@media(max-width:900px){
+  .main-grid{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .wrap{padding:0 18px}
+  .hero{padding:36px 22px 32px}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-top">
+    <div class="logo-group">
+      <div class="logo-mark"></div>
+      <div>
+        <div class="logo-text">İNCİ HOLDİNG</div>
+        <div class="logo-sub">STRATEJİK TEKNOLOJİ &amp; İNOVASYON BÜLTENİ</div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-week">W49</div>
+      <div class="hero-date">03 December 2026</div>
+    </div>
+  </div>
+</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-lbl">TARANAN KAYNAK</div><div class="kpi-val" style="color:var(--text)">21</div><div class="kpi-sub">RSS beslemesi</div></div>
+  <div class="kpi"><div class="kpi-lbl">İNCELENEN KAYIT</div><div class="kpi-val" style="color:var(--text)">223</div><div class="kpi-sub">pre-filter geçen</div></div>
+  <div class="kpi"><div class="kpi-lbl">BÜLTENE GİREN</div><div class="kpi-val" style="color:var(--green)">37</div><div class="kpi-sub">NLP onaylı</div></div>
+  <div class="kpi"><div class="kpi-lbl">BÜLTEN DIŞI</div><div class="kpi-val" style="color:var(--amber)">80</div><div class="kpi-sub">temiz ama eşleşmez</div></div>
+  <div class="kpi"><div class="kpi-lbl">ÇÖPE ATILAN</div><div class="kpi-val" style="color:var(--red)">106</div><div class="kpi-sub">B2C / magazin</div></div>
+  <div class="kpi"><div class="kpi-lbl">ORT. UYUM SKORU</div><div class="kpi-val" style="color:var(--text)">54.1</div><div class="kpi-sub">0–100 arası</div></div>
+</div>
+<div class="wrap">
+  <div class="main-grid">
+    <div>
+      <div class="tab-bar">
+        <button class="tbtn on" onclick="switchTab('bulletin',this)">📋 BÜLTEN</button>
+        <button class="tbtn" onclick="switchTab('sectors',this)">🗂 SEKTÖRLER</button>
+        <button class="tbtn" onclick="switchTab('security',this)">🔒 SİBER GÜVENLİK</button>
+        <button class="tbtn" onclick="switchTab('outside',this)">🌍 BÜLTEN DIŞI</button>
+      </div>
+      <div class="controls" id="mainControls">
+        <input class="ctrl-input" type="text" id="searchBox" placeholder="🔍  Ara..." oninput="applyFilters()">
+        <select class="ctrl-sel" id="sortSel" onchange="applyFilters()">
+          <option value="score">Skora Göre</option>
+          <option value="date">Tarihe Göre</option>
+          <option value="source">Kaynağa Göre</option>
+        </select>
+        <span class="count-pill" id="countPill">37 haber</span>
+      </div>
+      <div id="pane-bulletin"><div id="cards-container">
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="59.9" data-date="2026-12-02" data-src="MIT Tech Review">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#F39C12"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/" target="_blank">How renewables can work together for cheaper power</a>
+              <p class="card-desc">A partnership can be a beautiful thing, especially when each member’s strengths complement the other’s. I’m thinking peanut butter and jelly, Thelma and Louise, and—of course—wind and solar power. Famously, the sun doesn’t always shine and the wind doesn’t always blow, so these k...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#F39C12;color:#F39C12">Enerji</span>
+                <span class="kwtag">solar</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">59</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:59.9%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>MIT Tech Review · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="50.1" data-date="2026-12-01" data-src="MIT Tech Review">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/" target="_blank">Raising the stakes for enterprise networks with AI modernization</a>
+              <p class="card-desc">Enterprise networks are under severe strain. As companies rush to deploy artificial intelligence, the technology is quickly becoming the biggest source of demand on the network. Now, agentic AI is adding to the load. Tasks conducted by AI agents generate an estimated 450% more ne...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">50</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:50.1%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>MIT Tech Review · Global</span>
+            <span>2026-12-01</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Otomotiv" data-sectors="Otomotiv" data-score="51.1" data-date="2026-12-03" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#C0392B"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/03/this-retro-electric-motorcycle-packs-65-mph-performance-into-a-lightweight-affordable-package/" target="_blank">This retro electric motorcycle packs 65 mph performance into a lightweight, affordable package</a>
+              <p class="card-desc">Electric motorcycles have come a long way in recent years, but sometimes the most exciting designs are the ones that look backward instead of forward . That’s certainly the approach taken by Lyric Cycles, which has just unveiled its new Vinyl electric motorcycle , a retro-inspire...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#C0392B;color:#C0392B">Otomotiv</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.1%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Otomotiv" data-sectors="Otomotiv" data-score="51.2" data-date="2026-12-02" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#C0392B"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/02/another-volkswagen-group-ev-on-its-way-out-us/" target="_blank">Another Volkswagen Group EV is on its way out in the US</a>
+              <p class="card-desc">The Q4 e-tron , Audi’s most affordable electric SUV, has been discontinued for the 2027 model year. more…</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#C0392B;color:#C0392B">Otomotiv</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.2%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="51.3" data-date="2026-12-02" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#27AE60"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/02/congress-passes-energy-permitting-reform-and-its-probably-a-good-thing/" target="_blank">Congress passes energy permitting reform and it’s (probably?) a good thing</a>
+              <p class="card-desc">Congress has passed a massive energy permitting reform package, in a rare example of bipartisanship. The bill will make it easier to build energy projects of all sorts – both fossil fuel and renewable. Here’s why that’s probably a good thing. more…</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#27AE60;color:#27AE60">Enerji</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.3%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Otomotiv" data-sectors="Otomotiv" data-score="50.9" data-date="2026-12-02" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#C0392B"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/02/hondas-new-alpha-suv-20000-ev/" target="_blank">Honda’s new Alpha SUV is the $20,000 EV we want, but can’t have</a>
+              <p class="card-desc">Honda launched the Alpha, its first 100% electric SUV produced in India. It will be exported and sold in global markets, but not the US. more…</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#C0392B;color:#C0392B">Otomotiv</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">50</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:50.9%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="58.8" data-date="2026-12-02" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#27AE60"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/02/toyota-highlander-ev-315-miles-range-us-made-batteries/" target="_blank">Toyota’s electric Highlander will deliver 315 miles of range using EV batteries built in the US</a>
+              <p class="card-desc">Toyota’s electric Highlander will be its first vehicle equipped with EV batteries produced in the US. The 2028 Toyota Highlander EV will go on sale next year with an estimated range of up to 315 miles. more…</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#27AE60;color:#27AE60">Enerji</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">58</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:58.8%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="61.6" data-date="2026-12-02" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#27AE60"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/01/fully-electric-cars-just-outsold-gas-cars-over-a-year-in-an-eu-first/" target="_blank">Fully electric cars just outsold gas cars over a year in an EU first</a>
+              <p class="card-desc">Battery electric cars have been outselling gas cars month after month in the European Union (EU). Now they’ve pulled ahead over a full 12 months for the first time. more…</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#27AE60;color:#27AE60">Enerji</span>
+                <span class="kwtag">battery</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#F39C12">61</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:61.6%;background:#F39C12"></div></div>
+              <div class="conf-lbl" style="color:#F39C12">Yüksek</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="65.6" data-date="2026-12-02" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#27AE60"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/01/made-in-china-mercedes-newest-c-class-ev-debuts-with-68-kwh-battery/" target="_blank">Made in China: Mercedes’ newest C-Class EV debuts with 68 kWh battery, $30K price</a>
+              <p class="card-desc">According to information from the Chinese Ministry of Industry and Information Technology (MIIT), iconic German car brand Mercedes-Benz is slashing the size of its new C-Class battery in a bid to reduce prices and be more competitive with its Chinese rivals. more…</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#27AE60;color:#27AE60">Enerji</span>
+                <span class="kwtag">battery</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#F39C12">65</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:65.6%;background:#F39C12"></div></div>
+              <div class="conf-lbl" style="color:#F39C12">Yüksek</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="62.6" data-date="2026-12-02" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#27AE60"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/01/coming-to-america-first-janus-electric-semi-gets-to-work-in-the-us/" target="_blank">Coming to America: Janus battery-swap electric semi gets to work in the US</a>
+              <p class="card-desc">Battery-powered semi truck startup Janus Electric has put its first-ever US diesel-to-electric truck conversion to work, bringing electric power and lighting-fast battery-swapping technology to the Port of Los Angeles. more…</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#27AE60;color:#27AE60">Enerji</span>
+                <span class="kwtag">battery</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#F39C12">62</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:62.6%;background:#F39C12"></div></div>
+              <div class="conf-lbl" style="color:#F39C12">Yüksek</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="51.4" data-date="2026-12-01" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#2ECC71"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/01/ecoflow-river-260-river-520-gen4-power-stations-greenworks-snow-shovel-blowers-more/" target="_blank">EcoFlow launches RIVER 260 + 520 Gen4 power stations at up to $260 off, Greenworks snow shovels and blowers from $178, more</a>
+              <p class="card-desc">Black Friday and Cyber Monday are officially over, but we’re still seeing tons of extended Green Deals for the rest of the week, which we will be keeping track of in our updated Cyber Week Green Deals hub . Headlining this edition, however, are the new launch deals for EcoFlow’s ...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#2ECC71;color:#2ECC71">Enerji</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.4%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-01</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Otomotiv" data-sectors="Otomotiv" data-score="51.3" data-date="2026-12-01" data-src="Electrek">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#C0392B"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://electrek.co/2026/12/01/bmw-begins-delivering-new-i3-ultra-long-range-next-gen-ev-tech/" target="_blank">BMW begins delivering its new i3, promising ultra-long range and next-gen EV tech</a>
+              <p class="card-desc">The new BMW i3 brings Neue Klasse technology, impressive range, ultra-fast charging, and a tech-loaded cabin. more…</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#C0392B;color:#C0392B">Otomotiv</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.3%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Electrek · Global</span>
+            <span>2026-12-01</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="50.1" data-date="2026-12-03" data-src="The Hacker News">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#8B1A1A"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" target="_blank">NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries</a>
+              <p class="card-desc">The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of s...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#8B1A1A;color:#8B1A1A">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span><span class="sectag">🔒 Güvenlik</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">50</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:50.1%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>The Hacker News · Global</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="51.0" data-date="2026-12-02" data-src="The Hacker News">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html" target="_blank">Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI</a>
+              <p class="card-desc">Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes ...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span><span class="sectag">🔒 Güvenlik</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.0%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>The Hacker News · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="53.5" data-date="2026-12-02" data-src="BleepingComputer">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/" target="_blank">FBI warns of scammers impersonating European venture capitalists</a>
+              <p class="card-desc">The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists. [...]</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span><span class="sectag">🔒 Güvenlik</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">53</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:53.5%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>BleepingComputer · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Otomotiv" data-sectors="Otomotiv" data-score="53.6" data-date="2026-12-02" data-src="CleanTechnica">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#C0392B"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://cleantechnica.com/2026/12/02/vinfast-will-build-a-factory-in-the-philippines/" target="_blank">VinFast Will Build a Factory in the Philippines</a>
+              <p class="card-desc">They are building in the North but explored South Luzon sites first VIETNAMESE conglomerate Vingroup, the parent company of electric vehicle maker VinFast, considered several locations in Luzon, including Batangas and established automotive manufacturing areas in Calabarzon, befo...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#C0392B;color:#C0392B">Otomotiv</span>
+                <span class="kwtag">automotive manufacturing</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">53</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:53.6%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>CleanTechnica · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Soğutma" data-sectors="Soğutma,Lojistik" data-score="52.7" data-date="2026-12-02" data-src="CleanTechnica">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#3498DB"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://cleantechnica.com/2026/12/02/a-busier-electric-barge-can-displace-2-8-times-the-diesel-for-e200000-more/" target="_blank">A Busier Electric Barge Can Displace 2.8 Times the Diesel for €200,000 More</a>
+              <p class="card-desc">The easiest inland freight vessel to electrify may be the wrong one to start with. A short port shuttle returns to familiar terminals, consumes relatively little energy and needs modest charging arrangements. A barge working between major ports needs larger batteries and more car...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#3498DB;color:#3498DB">Soğutma</span><span class="comptag" style="border-color:#8E44AD;color:#8E44AD">Lojistik</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">52</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:52.7%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>CleanTechnica · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Otomotiv" data-sectors="Otomotiv" data-score="51.9" data-date="2026-12-02" data-src="CleanTechnica">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#C0392B"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://cleantechnica.com/2026/12/02/cherys-icaur-launched-in-the-philippines/" target="_blank">Chery’s iCAUR Launched in the Philippines</a>
+              <p class="card-desc">Two electrified SUV strategies in a market already full of choices Chery Group’s iCAUR brand has entered the Philippine market with two SUVs that take different approaches to electric mobility: a fully electric model and a range-extended vehicle that uses a gasoline engine to gen...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#C0392B;color:#C0392B">Otomotiv</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.9%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>CleanTechnica · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="66.8" data-date="2026-12-02" data-src="CleanTechnica">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#27AE60"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://cleantechnica.com/2026/12/02/gm-lmr-ev-battery-leafcutter-bees-habitat-conservation-environment/" target="_blank">GM Plays The Bee Card To Boost New LMR EV Battery</a>
+              <p class="card-desc">GM pitches leafcutter bees and habitat restoration as part of a marketing plan for its new LMR EV battery, to be introduced in model year 2028. The post GM Plays The Bee Card To Boost New LMR EV Battery appeared first on CleanTechnica .</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#27AE60;color:#27AE60">Enerji</span>
+                <span class="kwtag">battery</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#F39C12">66</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:66.8%;background:#F39C12"></div></div>
+              <div class="conf-lbl" style="color:#F39C12">Yüksek</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>CleanTechnica · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="53.7" data-date="2026-12-03" data-src="Webrazzi">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://webrazzi.com/2026/12/03/google-yeni-veri-merkezi-kampusu-icin-17-milyar-dolar-yatirim-yapacak/" target="_blank">Google, yeni veri merkezi kampüsü için 17 milyar dolar yatırım yapacak</a>
+              <p class="card-desc">Yapay zeka teknolojilerinin gelişmesiyle birlikte teknoloji şirketlerinin veri merkezi yatırımları da hız kazanıyor. Artan işlem gücü ihtiyacı, şirketleri daha büyük altyapılar kurmaya yönlendirirken ...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">53</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:53.7%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Webrazzi · Türkiye</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="50.7" data-date="2026-12-01" data-src="Webrazzi">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://webrazzi.com/2026/12/01/kuantum-bilisim-girisimi-quandela-130-milyon-euro-yatirim-aldi/" target="_blank">Kuantum bilişim girişimi Quandela, 130 milyon euro yatırım aldı</a>
+              <p class="card-desc">Kuantum bilişim girişimi Quandela, 130 milyon euro yatırım aldı. Şirketin 130 milyon euroluk yatırım turuna ALC Capital, Firgun Ventures, Equans, Habert Dassault Finance, King William Street ve 574 In...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">50</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:50.7%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Webrazzi · Türkiye</span>
+            <span>2026-12-01</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="53.9" data-date="2026-12-02" data-src="eGirişim">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#8B1A1A"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://egirisim.com/2026/12/02/istka-raporu-turkiyenin-donanim-girisimleri-finansman-gumruk-ve-altyapi-darbogazinda/" target="_blank">İSTKA raporu: Türkiye’nin donanım girişimleri; finansman, gümrük ve altyapı darboğazında</a>
+              <p class="card-desc">İstanbul Kalkınma Ajansı'nın yeni raporuna göre donanım girişimlerinin %88'i yatırım bulmakta zorlanıyor; rapor sorunu sekiz başlıkta politika önerisiyle çözmeyi öneriyor.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#8B1A1A;color:#8B1A1A">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">53</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:53.9%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>eGirişim · Türkiye</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="51.0" data-date="2026-12-02" data-src="eGirişim">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://egirisim.com/2026/12/02/startgateten-mobil-oyun-studyolarina-175-bin-dolarlik-yatirim-havuzu/" target="_blank">StartGate’ten mobil oyun stüdyolarına 175 bin dolarlık yatırım havuzu</a>
+              <p class="card-desc">StartGate'in mobil oyun stüdyolarına yönelik Level Up Mobile Publishing Bootcamp programı Demo Day ile tamamlandı; başarılı üç stüdyoya 175 bin dolarlık yatırım fırsatı sunuluyor.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.0%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>eGirişim · Türkiye</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="51.8" data-date="2026-12-01" data-src="eGirişim">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://egirisim.com/2026/12/01/hindistan-hukumeti-yerli-yapay-zeka-modeli-gelistiren-soket-aiin-27-milyon-dolarlik-yatirimina-liderlik-etti/" target="_blank">Hindistan hükümeti, yerli yapay zeka modeli geliştiren Soket AI’ın 27 milyon dolarlık yatırımına liderlik etti</a>
+              <p class="card-desc">Hindistan hükümeti, yerli yapay zekâ modeli Eka-1'i geliştiren Bengaluru merkezli Soket AI'ın 27 milyon dolarlık tohum turuna büyük ölçüde işlem gücü desteğiyle liderlik etti.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.8%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>eGirişim · Türkiye</span>
+            <span>2026-12-01</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="60.2" data-date="2026-12-03" data-src="BT Haber">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#27AE60"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://bthaber.com/haberler/enerjisa-enerji-teknolojiyi-musteri-ve-operasyonlari-icin-degere-donusturuyor" target="_blank">Enerjisa Enerji, teknolojiyi müşteri ve operasyonları için değere dönüştürüyor</a>
+              <p class="card-desc">Enerjisa Enerji Bilgi Teknolojileri ve Dijital İş Yönetimi Bölüm Başkanı Devrim Yıldırım BThaber'in sorularını yanıtladı.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#27AE60;color:#27AE60">Enerji</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#F39C12">60</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:60.2%;background:#F39C12"></div></div>
+              <div class="conf-lbl" style="color:#F39C12">Yüksek</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>BT Haber · Türkiye</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="50.5" data-date="2026-12-03" data-src="BT Haber">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#8B1A1A"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://bthaber.com/haberler/veri-merkezi-cozumleri-paylasildi" target="_blank">Veri merkezi çözümleri paylaşıldı</a>
+              <p class="card-desc">Bina, elektrik ve dijital altyapılar için geliştirdiği ürün ve sistemler konusunda uzman olan Legrand Türkiye Grubu, 1 Aralık tarihinde Grand Cevahir Hotel’de gerçekleştirilen Data Center İstanbul’a katıldı.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#8B1A1A;color:#8B1A1A">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">50</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:50.5%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>BT Haber · Türkiye</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="50.3" data-date="2026-12-03" data-src="BT Haber">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://bthaber.com/haberler/butce-surecine-teknolojik-planlama" target="_blank">Bütçe sürecine teknolojik planlama</a>
+              <p class="card-desc">Şirketler için 2027 bütçe maratonu başladı. Ücret artışlarından yeni işe alımlara, sigorta primlerinden yan haklara kadar pek çok kalemin gelecek yıl için planlanması gerekiyor.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">50</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:50.3%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>BT Haber · Türkiye</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="50.8" data-date="2026-12-03" data-src="BT Haber">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://bthaber.com/haberler/mobil-oyun-studyolarina-yatirim-havuzu" target="_blank">Mobil oyun stüdyolarına yatırım havuzu</a>
+              <p class="card-desc">StartGate’in mobil oyun stüdyolarına yönelik yatırım destekli hızlandırma programı Level Up Mobile Publishing Bootcamp, 26 Kasım’da düzenlenen Demo Day ile tamamlandı.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">50</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:50.8%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>BT Haber · Türkiye</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Otomotiv" data-sectors="Otomotiv" data-score="53.1" data-date="2026-12-03" data-src="BT Haber">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#C0392B"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://bthaber.com/haberler/corpowid" target="_blank">Yerli erişilebilirlik girişimi Corpowid, Türk İşaret Dili markası Konuşan Eller'i tanıttı</a>
+              <p class="card-desc">Dijital erişilebilirlik ve uyumluluk platformu Corpowid, Türk İşaret Dili (TİD) markası Konuşan Eller'i (konusaneller.tr) hayata geçirdi. Çözüm, kurumların web sitelerindeki metinleri gerçek bir insandan modellenen fotogerçekçi bir tercüman ya da 3D avatar aracılığıyla TİD'e dönü...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#C0392B;color:#C0392B">Otomotiv</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">53</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:53.1%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>BT Haber · Türkiye</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="51.4" data-date="2026-12-03" data-src="BT Haber">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#8B1A1A"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://bthaber.com/haberler/ekonomiye-katki-yapay-zeka-ile-buyuyecek" target="_blank">Ekonomiye katkı yapay zeka ile büyüyecek</a>
+              <p class="card-desc">Türkiye Yapay Zeka İnisiyatifi (TRAI), Ekonomi ve Dış Politika Araştırmalar Merkezi (EDAM) ile birlikte, Akbank’ın desteğiyle hazırladığı Türkiye Yapay Zeka Ekonomik Etki Raporu’nu 9. Türkiye Yapay Zeka Zirvesi’nde kamuoyuyla paylaştı.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#8B1A1A;color:#8B1A1A">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">51</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:51.4%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>BT Haber · Türkiye</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Lojistik" data-sectors="Lojistik" data-score="57.3" data-date="2026-12-03" data-src="Supply Chain 247">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#8E44AD"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.supplychain247.com/article/ai-supply-chain-planning-trust-kyle-rish" target="_blank">Your CEO Wants AI in Supply Chain Planning. Where Do You Start?</a>
+              <p class="card-desc">Pigment’s Kyle Rish explains how supply chain teams can start with a low-risk task and decide when to trust AI with bigger planning decisions.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#8E44AD;color:#8E44AD">Lojistik</span>
+                <span class="kwtag">supply chain</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">57</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:57.3%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Supply Chain 247 · Global</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="50.4" data-date="2026-12-03" data-src="Supply Chain 247">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#9B59B6"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.supplychain247.com/article/us-manufacturing-november-2026-ism-pmi-new-orders" target="_blank">U.S. Manufacturing Grows for 11th Straight Month as New Orders Pick Up</a>
+              <p class="card-desc">U.S. manufacturing grew for an 11th straight month in November as new orders and hiring picked up, while production growth slowed from October.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#9B59B6;color:#9B59B6">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">50</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:50.4%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Supply Chain 247 · Global</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Lojistik" data-sectors="Lojistik" data-score="55.4" data-date="2026-12-03" data-src="Supply Chain 247">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#8E44AD"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.supplychain247.com/article/2027-manufacturing-supply-chain-outlook" target="_blank">Six Supply Chain Trends Manufacturers Are Watching in 2027</a>
+              <p class="card-desc">Sendero Consulting’s Jeff Schar lays out six decisions for manufacturers in 2027, from where to buy parts and hold inventory to who signs off on AI recommendations.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#8E44AD;color:#8E44AD">Lojistik</span>
+                <span class="kwtag">supply chain</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">55</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:55.4%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Supply Chain 247 · Global</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Otomotiv" data-sectors="Otomotiv,Lojistik" data-score="55.0" data-date="2026-12-03" data-src="Supply Chain 247">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#E74C3C"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.supplychain247.com/article/truckload-rates-rise-as-carriers-exit" target="_blank">State of Truckload: Rates Rise as Carriers Leave the Market</a>
+              <p class="card-desc">Logistics Management's State of Truckload report examines how carrier exits are driving rates higher and making intermodal more competitive for long hauls.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#E74C3C;color:#E74C3C">Otomotiv</span><span class="comptag" style="border-color:#8E44AD;color:#8E44AD">Lojistik</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">55</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:55.0%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Supply Chain 247 · Global</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Soğutma" data-sectors="Soğutma,Lojistik" data-score="53.2" data-date="2026-12-03" data-src="Supply Chain 247">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#3498DB"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.supplychain247.com/article/ltl-freight-freeze-protection" target="_blank">Will Your Freight Freeze? What to Ask Your LTL Carrier This Winter</a>
+              <p class="card-desc">A. Duie Pyle’s Frank Granieri explains what to ask LTL carriers about heated trailers, terminal stays, and pickup restrictions this winter.</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#3498DB;color:#3498DB">Soğutma</span><span class="comptag" style="border-color:#8E44AD;color:#8E44AD">Lojistik</span>
+                <span class="kwtag">Semantik Uyum</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">53</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:53.2%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Supply Chain 247 · Global</span>
+            <span>2026-12-03</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Girişim" data-sectors="Girişim" data-score="54.8" data-date="2026-12-02" data-src="CISA Alerts">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#8B1A1A"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide" target="_blank">Defense Critical Infrastructure Community Coordination Guide</a>
+              <p class="card-desc">Military installations depend on critical infrastructure—including electricity, water, transportation, communications, fuel and other essential services—often owned and operated by private utilities, commercial partners, and local government. This guide, developed by the U.S. Arm...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#8B1A1A;color:#8B1A1A">Girişim</span>
+                <span class="kwtag">Semantik Uyum</span><span class="sectag">🔒 Güvenlik</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">54</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:54.8%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>CISA Alerts · Global</span>
+            <span>2026-12-02</span>
+          </div>
+        </div>
+        <div class="card" data-sector="Enerji" data-sectors="Enerji" data-score="52.2" data-date="2026-11-24" data-src="CISA Alerts">
+          <div class="card-inner">
+            <div class="card-accent" style="background:#2ECC71"></div>
+            <div class="card-body">
+              <a class="card-title" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-02" target="_blank">Schneider Electric EcoStruxure Power Build Rapsody software</a>
+              <p class="card-desc">View CSAF Summary Schneider Electric is aware of a vulnerability in its EcoStruxure™ Power Build Rapsody product. The EcoStruxure™ Power Build Rapsody is used to enter or import the single line diagram, to get the extensive bill of material of your switchboard, including all devi...</p>
+              <div class="card-tags">
+                <span class="comptag" style="border-color:#2ECC71;color:#2ECC71">Enerji</span>
+                <span class="kwtag">Semantik Uyum</span><span class="sectag">🔒 Güvenlik</span>
+              </div>
+            </div>
+            <div class="card-score">
+              <div class="score-num" style="color:#E74C3C">52</div>
+              <div class="score-lbl">SKOR</div>
+              <div class="score-bar"><div class="score-fill" style="width:52.2%;background:#E74C3C"></div></div>
+              <div class="conf-lbl" style="color:#E74C3C">Orta</div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>CISA Alerts · Global</span>
+            <span>2026-11-24</span>
+          </div>
+        </div></div></div>
+      <div id="pane-sectors" class="hidden"><div class="sector-block"><div class="sector-hdr" style="border-left:3px solid #C0392B"><span style="font-size:18px">🚗</span><span class="sector-hdr-name">Otomotiv</span><span class="sector-badge" style="background:#C0392B">8</span></div><table class="stbl"><tr><th>#</th><th>Başlık</th><th>Kaynak</th><th>Skor</th><th>Tarih</th></tr><tr><td style="color:var(--t4)">1</td><td><a href="https://electrek.co/2026/12/03/this-retro-electric-motorcycle-packs-65-mph-performance-into-a-lightweight-affordable-package/" target="_blank">This retro electric motorcycle packs 65 mph performance into a li...</a></td><td>Electrek</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">2</td><td><a href="https://electrek.co/2026/12/02/another-volkswagen-group-ev-on-its-way-out-us/" target="_blank">Another Volkswagen Group EV is on its way out in the US</a></td><td>Electrek</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">3</td><td><a href="https://electrek.co/2026/12/02/hondas-new-alpha-suv-20000-ev/" target="_blank">Honda’s new Alpha SUV is the $20,000 EV we want, but can’t have</a></td><td>Electrek</td><td style="color:#E74C3C;font-weight:700">50</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">4</td><td><a href="https://electrek.co/2026/12/01/bmw-begins-delivering-new-i3-ultra-long-range-next-gen-ev-tech/" target="_blank">BMW begins delivering its new i3, promising ultra-long range and ...</a></td><td>Electrek</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-01</td></tr><tr><td style="color:var(--t4)">5</td><td><a href="https://cleantechnica.com/2026/12/02/vinfast-will-build-a-factory-in-the-philippines/" target="_blank">VinFast Will Build a Factory in the Philippines</a></td><td>CleanTechnica</td><td style="color:#E74C3C;font-weight:700">53</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">6</td><td><a href="https://cleantechnica.com/2026/12/02/cherys-icaur-launched-in-the-philippines/" target="_blank">Chery’s iCAUR Launched in the Philippines</a></td><td>CleanTechnica</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">7</td><td><a href="https://bthaber.com/haberler/corpowid" target="_blank">Yerli erişilebilirlik girişimi Corpowid, Türk İşaret Dili markası...</a></td><td>BT Haber</td><td style="color:#E74C3C;font-weight:700">53</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">8</td><td><a href="https://www.supplychain247.com/article/truckload-rates-rise-as-carriers-exit" target="_blank">State of Truckload: Rates Rise as Carriers Leave the Market</a></td><td>Supply Chain 247</td><td style="color:#E74C3C;font-weight:700">55</td><td style="color:var(--t4)">2026-12-03</td></tr></table></div><div class="sector-block"><div class="sector-hdr" style="border-left:3px solid #27AE60"><span style="font-size:18px">🔋</span><span class="sector-hdr-name">Enerji</span><span class="sector-badge" style="background:#27AE60">10</span></div><table class="stbl"><tr><th>#</th><th>Başlık</th><th>Kaynak</th><th>Skor</th><th>Tarih</th></tr><tr><td style="color:var(--t4)">1</td><td><a href="https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/" target="_blank">How renewables can work together for cheaper power</a></td><td>MIT Tech Review</td><td style="color:#E74C3C;font-weight:700">59</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">2</td><td><a href="https://electrek.co/2026/12/02/congress-passes-energy-permitting-reform-and-its-probably-a-good-thing/" target="_blank">Congress passes energy permitting reform and it’s (probably?) a g...</a></td><td>Electrek</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">3</td><td><a href="https://electrek.co/2026/12/02/toyota-highlander-ev-315-miles-range-us-made-batteries/" target="_blank">Toyota’s electric Highlander will deliver 315 miles of range usin...</a></td><td>Electrek</td><td style="color:#E74C3C;font-weight:700">58</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">4</td><td><a href="https://electrek.co/2026/12/01/fully-electric-cars-just-outsold-gas-cars-over-a-year-in-an-eu-first/" target="_blank">Fully electric cars just outsold gas cars over a year in an EU fi...</a></td><td>Electrek</td><td style="color:#F39C12;font-weight:700">61</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">5</td><td><a href="https://electrek.co/2026/12/01/made-in-china-mercedes-newest-c-class-ev-debuts-with-68-kwh-battery/" target="_blank">Made in China: Mercedes’ newest C-Class EV debuts with 68 kWh bat...</a></td><td>Electrek</td><td style="color:#F39C12;font-weight:700">65</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">6</td><td><a href="https://electrek.co/2026/12/01/coming-to-america-first-janus-electric-semi-gets-to-work-in-the-us/" target="_blank">Coming to America: Janus battery-swap electric semi gets to work ...</a></td><td>Electrek</td><td style="color:#F39C12;font-weight:700">62</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">7</td><td><a href="https://electrek.co/2026/12/01/ecoflow-river-260-river-520-gen4-power-stations-greenworks-snow-shovel-blowers-more/" target="_blank">EcoFlow launches RIVER 260 + 520 Gen4 power stations at up to $26...</a></td><td>Electrek</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-01</td></tr><tr><td style="color:var(--t4)">8</td><td><a href="https://cleantechnica.com/2026/12/02/gm-lmr-ev-battery-leafcutter-bees-habitat-conservation-environment/" target="_blank">GM Plays The Bee Card To Boost New LMR EV Battery</a></td><td>CleanTechnica</td><td style="color:#F39C12;font-weight:700">66</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">9</td><td><a href="https://bthaber.com/haberler/enerjisa-enerji-teknolojiyi-musteri-ve-operasyonlari-icin-degere-donusturuyor" target="_blank">Enerjisa Enerji, teknolojiyi müşteri ve operasyonları için değere...</a></td><td>BT Haber</td><td style="color:#F39C12;font-weight:700">60</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">10</td><td><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-02" target="_blank">Schneider Electric EcoStruxure Power Build Rapsody software</a></td><td>CISA Alerts</td><td style="color:#E74C3C;font-weight:700">52</td><td style="color:var(--t4)">2026-11-24</td></tr></table></div><div class="sector-block"><div class="sector-hdr" style="border-left:3px solid #8E44AD"><span style="font-size:18px">📦</span><span class="sector-hdr-name">Lojistik</span><span class="sector-badge" style="background:#8E44AD">5</span></div><table class="stbl"><tr><th>#</th><th>Başlık</th><th>Kaynak</th><th>Skor</th><th>Tarih</th></tr><tr><td style="color:var(--t4)">1</td><td><a href="https://cleantechnica.com/2026/12/02/a-busier-electric-barge-can-displace-2-8-times-the-diesel-for-e200000-more/" target="_blank">A Busier Electric Barge Can Displace 2.8 Times the Diesel for €20...</a></td><td>CleanTechnica</td><td style="color:#E74C3C;font-weight:700">52</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">2</td><td><a href="https://www.supplychain247.com/article/ai-supply-chain-planning-trust-kyle-rish" target="_blank">Your CEO Wants AI in Supply Chain Planning. Where Do You Start?</a></td><td>Supply Chain 247</td><td style="color:#E74C3C;font-weight:700">57</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">3</td><td><a href="https://www.supplychain247.com/article/2027-manufacturing-supply-chain-outlook" target="_blank">Six Supply Chain Trends Manufacturers Are Watching in 2027</a></td><td>Supply Chain 247</td><td style="color:#E74C3C;font-weight:700">55</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">4</td><td><a href="https://www.supplychain247.com/article/truckload-rates-rise-as-carriers-exit" target="_blank">State of Truckload: Rates Rise as Carriers Leave the Market</a></td><td>Supply Chain 247</td><td style="color:#E74C3C;font-weight:700">55</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">5</td><td><a href="https://www.supplychain247.com/article/ltl-freight-freeze-protection" target="_blank">Will Your Freight Freeze? What to Ask Your LTL Carrier This Winte...</a></td><td>Supply Chain 247</td><td style="color:#E74C3C;font-weight:700">53</td><td style="color:var(--t4)">2026-12-03</td></tr></table></div><div class="sector-block"><div class="sector-hdr" style="border-left:3px solid #2980B9"><span style="font-size:18px">❄️</span><span class="sector-hdr-name">Soğutma</span><span class="sector-badge" style="background:#2980B9">2</span></div><table class="stbl"><tr><th>#</th><th>Başlık</th><th>Kaynak</th><th>Skor</th><th>Tarih</th></tr><tr><td style="color:var(--t4)">1</td><td><a href="https://cleantechnica.com/2026/12/02/a-busier-electric-barge-can-displace-2-8-times-the-diesel-for-e200000-more/" target="_blank">A Busier Electric Barge Can Displace 2.8 Times the Diesel for €20...</a></td><td>CleanTechnica</td><td style="color:#E74C3C;font-weight:700">52</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">2</td><td><a href="https://www.supplychain247.com/article/ltl-freight-freeze-protection" target="_blank">Will Your Freight Freeze? What to Ask Your LTL Carrier This Winte...</a></td><td>Supply Chain 247</td><td style="color:#E74C3C;font-weight:700">53</td><td style="color:var(--t4)">2026-12-03</td></tr></table></div><div class="sector-block"><div class="sector-hdr" style="border-left:3px solid #9B59B6"><span style="font-size:18px">🚀</span><span class="sector-hdr-name">Girişim</span><span class="sector-badge" style="background:#9B59B6">15</span></div><table class="stbl"><tr><th>#</th><th>Başlık</th><th>Kaynak</th><th>Skor</th><th>Tarih</th></tr><tr><td style="color:var(--t4)">1</td><td><a href="https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/" target="_blank">Raising the stakes for enterprise networks with AI modernization</a></td><td>MIT Tech Review</td><td style="color:#E74C3C;font-weight:700">50</td><td style="color:var(--t4)">2026-12-01</td></tr><tr><td style="color:var(--t4)">2</td><td><a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" target="_blank">NSA Urges Immediate Post-Quantum Migration After Undisclosed AI C...</a></td><td>The Hacker News</td><td style="color:#E74C3C;font-weight:700">50</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">3</td><td><a href="https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html" target="_blank">Foundational Doesn't Mean Easy: The Security Questions Business L...</a></td><td>The Hacker News</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">4</td><td><a href="https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/" target="_blank">FBI warns of scammers impersonating European venture capitalists</a></td><td>BleepingComputer</td><td style="color:#E74C3C;font-weight:700">53</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">5</td><td><a href="https://webrazzi.com/2026/12/03/google-yeni-veri-merkezi-kampusu-icin-17-milyar-dolar-yatirim-yapacak/" target="_blank">Google, yeni veri merkezi kampüsü için 17 milyar dolar yatırım ya...</a></td><td>Webrazzi</td><td style="color:#E74C3C;font-weight:700">53</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">6</td><td><a href="https://webrazzi.com/2026/12/01/kuantum-bilisim-girisimi-quandela-130-milyon-euro-yatirim-aldi/" target="_blank">Kuantum bilişim girişimi Quandela, 130 milyon euro yatırım aldı</a></td><td>Webrazzi</td><td style="color:#E74C3C;font-weight:700">50</td><td style="color:var(--t4)">2026-12-01</td></tr><tr><td style="color:var(--t4)">7</td><td><a href="https://egirisim.com/2026/12/02/istka-raporu-turkiyenin-donanim-girisimleri-finansman-gumruk-ve-altyapi-darbogazinda/" target="_blank">İSTKA raporu: Türkiye’nin donanım girişimleri; finansman, gümrük ...</a></td><td>eGirişim</td><td style="color:#E74C3C;font-weight:700">53</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">8</td><td><a href="https://egirisim.com/2026/12/02/startgateten-mobil-oyun-studyolarina-175-bin-dolarlik-yatirim-havuzu/" target="_blank">StartGate’ten mobil oyun stüdyolarına 175 bin dolarlık yatırım ha...</a></td><td>eGirişim</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-02</td></tr><tr><td style="color:var(--t4)">9</td><td><a href="https://egirisim.com/2026/12/01/hindistan-hukumeti-yerli-yapay-zeka-modeli-gelistiren-soket-aiin-27-milyon-dolarlik-yatirimina-liderlik-etti/" target="_blank">Hindistan hükümeti, yerli yapay zeka modeli geliştiren Soket AI’ı...</a></td><td>eGirişim</td><td style="color:#E74C3C;font-weight:700">51</td><td style="color:var(--t4)">2026-12-01</td></tr><tr><td style="color:var(--t4)">10</td><td><a href="https://bthaber.com/haberler/veri-merkezi-cozumleri-paylasildi" target="_blank">Veri merkezi çözümleri paylaşıldı</a></td><td>BT Haber</td><td style="color:#E74C3C;font-weight:700">50</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">11</td><td><a href="https://bthaber.com/haberler/butce-surecine-teknolojik-planlama" target="_blank">Bütçe sürecine teknolojik planlama</a></td><td>BT Haber</td><td style="color:#E74C3C;font-weight:700">50</td><td style="color:var(--t4)">2026-12-03</td></tr><tr><td style="color:var(--t4)">12</td><td><a href="https://bthaber.com/haberler/mobil-oyun-studyolarina-yatirim-havuzu" target="_blank">Mobil oyun stüdyolarına yatırım havuzu</a></td><td>BT Haber</td><td style="color:#E74C3C;font-weight:700">50</td><td style="color:var(--t4)">2026-12-03</td></tr></table></div></div>
+      <div id="pane-security" class="hidden">
+        <div class="sec-card" style="border-left-color:#8E44AD">
+          
+          <a class="sec-title" href="https://techcrunch.com/2026/12/02/hacking-group-claims-data-breach-at-therapy-platform-lifestance-by-mass-emailing-patients/" target="_blank">Hacking group claims data breach at therapy platform LifeStance by mass-emailing patients</a>
+          <div class="sec-meta">TechCrunch · 2026-12-02</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#E74C3C">
+          <span class="cve-tag">CVE-2026-137330</span>
+          <a class="sec-title" href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank">Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution</a>
+          <div class="sec-meta">The Hacker News · 2026-12-03</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#8E44AD">
+          
+          <a class="sec-title" href="https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html" target="_blank">Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies</a>
+          <div class="sec-meta">The Hacker News · 2026-12-03</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#8E44AD">
+          
+          <a class="sec-title" href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" target="_blank">NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries</a>
+          <div class="sec-meta">The Hacker News · 2026-12-03</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#E74C3C">
+          <span class="cve-tag">CVE-2026-136858</span>
+          <a class="sec-title" href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication</a>
+          <div class="sec-meta">The Hacker News · 2026-12-03</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#8E44AD">
+          
+          <a class="sec-title" href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html" target="_blank">Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems</a>
+          <div class="sec-meta">The Hacker News · 2026-12-03</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#8E44AD">
+          
+          <a class="sec-title" href="https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html" target="_blank">Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without User Interaction</a>
+          <div class="sec-meta">The Hacker News · 2026-12-02</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#E74C3C">
+          <span class="cve-tag">CVE-2026-137285</span>
+          <a class="sec-title" href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" target="_blank">HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access</a>
+          <div class="sec-meta">The Hacker News · 2026-12-02</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#E74C3C">
+          <span class="cve-tag">CVE-2026-124827</span>
+          <a class="sec-title" href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank">New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation</a>
+          <div class="sec-meta">The Hacker News · 2026-12-02</div>
+        </div>
+        <div class="sec-card" style="border-left-color:#8E44AD">
+          
+          <a class="sec-title" href="https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html" target="_blank">Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI</a>
+          <div class="sec-meta">The Hacker News · 2026-12-02</div>
+        </div></div>
+      <div id="pane-outside" class="hidden"><div style="background:var(--s1);border:1px solid var(--b1);border-radius:3px;overflow:hidden"><div class="um-row"><a href="https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/" target="_blank" class="um-title">AI legal startup Manifest buys a boutique law firm, launching what could be a bigger rol...</a><span class="um-src">TechCrunch</span></div>
+<div class="um-row"><a href="https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/" target="_blank" class="um-title">Federal Agencies Targeted in AI-Assisted Attacks as CISA, FBI Release Guidance</a><span class="um-src">SecurityWeek</span></div>
+<div class="um-row"><a href="https://webrazzi.com/2026/12/02/anthropic-claude-un-apple-watch-uygulamasini-kullanima-sundu/" target="_blank" class="um-title">Anthropic, Claude'un Apple Watch uygulamasını kullanıma sundu</a><span class="um-src">Webrazzi</span></div>
+<div class="um-row"><a href="https://egirisim.com/2026/12/02/y-combinator-destekli-patientdesk-ai-turkce-ses-modelleri-alania-ve-duyuyu-kullanima-acti/" target="_blank" class="um-title">Y Combinator destekli Patientdesk.ai, Türkçe ses modelleri Alania ve Duyu’yu kullanıma a...</a><span class="um-src">eGirişim</span></div>
+<div class="um-row"><a href="https://egirisim.com/2026/12/01/scalex-venturestan-yapay-zeka-egemenligini-inceleyen-rapor-sovereign-ai-outlook/" target="_blank" class="um-title">ScaleX Ventures’tan yapay zeka egemenliğini inceleyen rapor: Sovereign AI Outlook</a><span class="um-src">eGirişim</span></div>
+<div class="um-row"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" class="um-title">Defending Against Malicious Use of Agentic Offensive Frameworks</a><span class="um-src">CISA Alerts</span></div>
+<div class="um-row"><a href="https://thehackernews.com/2026/12/3-winning-moves-to-grow-mssp-profits.html" target="_blank" class="um-title">3 Winning Moves to Grow MSSP Profits and Keep SOC Costs Under Control</a><span class="um-src">The Hacker News</span></div>
+<div class="um-row"><a href="https://cleantechnica.com/2026/12/02/op-ed-cherys-milbrook-endeavor-is-a-step-in-the-right-direction/" target="_blank" class="um-title">Op-Ed: Chery’s Milbrook Endeavor Is a Step in the Right Direction</a><span class="um-src">CleanTechnica</span></div>
+<div class="um-row"><a href="https://egirisim.com/2026/12/01/ucretsiz-yazilim-egitimi-sunan-42-istanbulu-sanayi-ve-teknoloji-bakani-mehmet-fatih-kacir-anlatti/" target="_blank" class="um-title">Ücretsiz yazılım eğitimi sunan 42 İstanbul’u Sanayi ve Teknoloji Bakanı Mehmet Fatih Kac...</a><span class="um-src">eGirişim</span></div>
+<div class="um-row"><a href="https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/" target="_blank" class="um-title">AI software factories still need human help, says Sonar CEO Tariq Shaukat</a><span class="um-src">TechCrunch</span></div>
+<div class="um-row"><a href="https://webrazzi.com/2026/12/02/eon-7-milyar-dolar-degerleme-uzerinden-250-milyon-dolar-yatirim-aldi/" target="_blank" class="um-title">Eon, 7 milyar dolar değerleme üzerinden 250 milyon dolar yatırım aldı</a><span class="um-src">Webrazzi</span></div>
+<div class="um-row"><a href="https://bthaber.com/haberler/e-spor-zinciri-yeny-40-subeye-ulasmayi-hedefliyor" target="_blank" class="um-title">E-spor zinciri Yeny, 40 şubeye ulaşmayı hedefliyor</a><span class="um-src">BT Haber</span></div>
+<div class="um-row"><a href="https://webrazzi.com/2026/12/02/2026-techworks-hizlandirma-programi-nin-demo-day-inde-sunum-yapan-8-girisim/" target="_blank" class="um-title">2026 Techworks Hızlandırma Programı'nın Demo Day'inde sunum yapan 8 girişim</a><span class="um-src">Webrazzi</span></div>
+<div class="um-row"><a href="https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html" target="_blank" class="um-title">Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies</a><span class="um-src">The Hacker News</span></div>
+<div class="um-row"><a href="https://cleantechnica.com/2026/12/02/hot-water-done-right-meet-the-2026-excellence-in-advanced-water-heating-award-winners/" target="_blank" class="um-title">Hot Water, Done Right: Meet the 2026 Excellence in Advanced Water Heating Award Winners</a><span class="um-src">CleanTechnica</span></div>
+<div class="um-row"><a href="https://cleantechnica.com/2026/12/01/australia-get-ready-charge-your-cars/" target="_blank" class="um-title">Australia, Get Ready — Charge Your Cars!</a><span class="um-src">CleanTechnica</span></div>
+<div class="um-row"><a href="https://bthaber.com/haberler/soa-people-grouptan-detaysofta-stratejik-yatirim" target="_blank" class="um-title">SOA People Group’tan Detaysoft’a stratejik yatırım</a><span class="um-src">BT Haber</span></div>
+<div class="um-row"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-323-02" target="_blank" class="um-title">Elecbrakes EB2, VM1, ELBC2000</a><span class="um-src">CISA Alerts</span></div>
+<div class="um-row"><a href="https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/" target="_blank" class="um-title">Securing the enterprise with AI detection and response</a><span class="um-src">MIT Tech Review</span></div>
+<div class="um-row"><a href="https://electrek.co/2026/12/02/30k-chevy-bolt-ev-about-to-disappear-production-reportedly-ends-next-month/" target="_blank" class="um-title">The $30,000 Chevy Bolt EV is about to disappear as GM ends production next month, source...</a><span class="um-src">Electrek</span></div>
+<div class="um-row"><a href="https://webrazzi.com/2026/12/02/amazon-acik-agirlikli-yapay-zeka-modeli-ergoyu-ve-yeni-yapay-zeka-cipini-tanitti/" target="_blank" class="um-title">Amazon, açık ağırlıklı yapay zeka modeli Ergo'yu ve yeni yapay zeka çipini tanıttı</a><span class="um-src">Webrazzi</span></div>
+<div class="um-row"><a href="https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/" target="_blank" class="um-title">Jeff Dean’s new startup Discovery Loop raises whopping $1.2B seed</a><span class="um-src">TechCrunch</span></div>
+<div class="um-row"><a href="https://electrek.co/2026/12/01/623-miles-zero-charging-stops-lucids-luxury-suv-sets-new-world-record/" target="_blank" class="um-title">623 miles, zero charging stops — Lucid’s luxury electric SUV sets a new world record</a><span class="um-src">Electrek</span></div>
+<div class="um-row"><a href="https://www.supplychain247.com/article/fedex-boeing-16-cargo-jets-md-11-replacement" target="_blank" class="um-title">FedEx Orders 16 Boeing Cargo Jets to Replace Its Aging Freighters</a><span class="um-src">Supply Chain 247</span></div>
+<div class="um-row"><a href="https://electrek.co/2026/12/02/tesla-spacex-terafab-merger-delay-asml-intel/" target="_blank" class="um-title">Terafab, Musk’s case for a Tesla-SpaceX merger, is already slipping</a><span class="um-src">Electrek</span></div></div></div>
+    </div>
+    <div class="sidebar">
+      <div class="side-box">
+        <div class="side-head">SEKTÖR FİLTRESİ <span class="clear-btn" onclick="clearSectors()">temizle</span></div>
+        <div class="side-body"><div class="filt-pill" onclick="toggleSector('Otomotiv')" id="spill-Otomotiv"><div><span class="pill-sector-name">🚗 Otomotiv</span><span class="pill-companies">(Maxion İnci, Maxion Jantaş)</span></div><span class="filt-cnt">8</span></div><div class="filt-pill" onclick="toggleSector('Enerji')" id="spill-Enerji"><div><span class="pill-sector-name">🔋 Enerji</span><span class="pill-companies">(İnci GS Yuasa, Vflow Tech, İncitaş)</span></div><span class="filt-cnt">10</span></div><div class="filt-pill" onclick="toggleSector('Lojistik')" id="spill-Lojistik"><div><span class="pill-sector-name">📦 Lojistik</span><span class="pill-companies">(Yusen İnci Lojistik)</span></div><span class="filt-cnt">5</span></div><div class="filt-pill" onclick="toggleSector('Soğutma')" id="spill-Soğutma"><div><span class="pill-sector-name">❄️ Soğutma</span><span class="pill-companies">(ISM Minibar, Starcool)</span></div><span class="filt-cnt">2</span></div><div class="filt-pill" onclick="toggleSector('Girişim')" id="spill-Girişim"><div><span class="pill-sector-name">🚀 Girişim</span><span class="pill-companies">(Vinci B.V., İnci Holding (Genel))</span></div><span class="filt-cnt">15</span></div></div>
+      </div>
+      <div class="side-box">
+        <div class="side-head">SEKTÖR DAĞILIMI</div>
+        <div class="chart-box donut-wrap">
+          <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" class="donut-svg">
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#1E1E1E" stroke-width="16"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#C0392B" stroke-width="16" stroke-dasharray="70.64 256.09" transform="rotate(-90.0 70 70)" opacity="0.9"/><circle cx="70" cy="70" r="52" fill="none" stroke="#27AE60" stroke-width="16" stroke-dasharray="88.3 238.43" transform="rotate(-12.16 70 70)" opacity="0.9"/><circle cx="70" cy="70" r="52" fill="none" stroke="#8E44AD" stroke-width="16" stroke-dasharray="44.15 282.58" transform="rotate(85.14 70 70)" opacity="0.9"/><circle cx="70" cy="70" r="52" fill="none" stroke="#2980B9" stroke-width="16" stroke-dasharray="17.66 309.07" transform="rotate(133.78 70 70)" opacity="0.9"/><circle cx="70" cy="70" r="52" fill="none" stroke="#9B59B6" stroke-width="16" stroke-dasharray="132.46 194.27" transform="rotate(153.24 70 70)" opacity="0.9"/>
+            <text x="70" y="66" text-anchor="middle" fill="#EDE5DA" font-family="Outfit,sans-serif" font-size="18" font-weight="300">37</text>
+            <text x="70" y="80" text-anchor="middle" fill="#5C534C" font-family="Outfit,sans-serif" font-size="9">haber</text>
+          </svg>
+          <div class="donut-legend"><div class="donut-leg-row"><span class="donut-leg-dot" style="background:#C0392B"></span><span class="donut-leg-name">🚗 Otomotiv</span><span class="donut-leg-pct">22%</span></div><div class="donut-leg-row"><span class="donut-leg-dot" style="background:#27AE60"></span><span class="donut-leg-name">🔋 Enerji</span><span class="donut-leg-pct">27%</span></div><div class="donut-leg-row"><span class="donut-leg-dot" style="background:#8E44AD"></span><span class="donut-leg-name">📦 Lojistik</span><span class="donut-leg-pct">14%</span></div><div class="donut-leg-row"><span class="donut-leg-dot" style="background:#2980B9"></span><span class="donut-leg-name">❄️ Soğutma</span><span class="donut-leg-pct">5%</span></div><div class="donut-leg-row"><span class="donut-leg-dot" style="background:#9B59B6"></span><span class="donut-leg-name">🚀 Girişim</span><span class="donut-leg-pct">41%</span></div></div>
+        </div>
+      </div>
+      <div class="side-box">
+        <div class="side-head">ÖNCÜ TERİMLER</div>
+        <div class="chart-box">
+            <div class="kw-row">
+              <span class="kw-label">battery</span>
+              <div class="kw-track"><div class="kw-fill" style="width:100%"></div></div>
+              <span class="kw-cnt">4</span>
+            </div>
+            <div class="kw-row">
+              <span class="kw-label">supply chain</span>
+              <div class="kw-track"><div class="kw-fill" style="width:50%"></div></div>
+              <span class="kw-cnt">2</span>
+            </div>
+            <div class="kw-row">
+              <span class="kw-label">solar</span>
+              <div class="kw-track"><div class="kw-fill" style="width:25%"></div></div>
+              <span class="kw-cnt">1</span>
+            </div>
+            <div class="kw-row">
+              <span class="kw-label">automotive manufacturing</span>
+              <div class="kw-track"><div class="kw-fill" style="width:25%"></div></div>
+              <span class="kw-cnt">1</span>
+            </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div class="footer-l">İnci Holding © 2026 · AI Destekli Stratejik Bülten · Hafta 49</div>
+  <div class="footer-r" style="color:var(--t4);font-size:10px">Otomatik üretildi · 03.12.2026 10:53 · 21 kaynak</div>
+</div>
+<script>
+let activeSectors = new Set();
+let currentTab    = 'bulletin';
+function eid(id){ return document.getElementById(id); }
+function qsa(sel){ return document.querySelectorAll(sel); }
+function switchTab(tab, btn) {
+  currentTab = tab;
+  qsa('.tbtn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  ['bulletin','sectors','security','outside'].forEach(p => {
+    eid('pane-'+p).classList.toggle('hidden', p !== tab);
+  });
+  eid('mainControls').style.display = tab === 'bulletin' ? 'flex' : 'none';
+  if (tab === 'bulletin') applyFilters();
+}
+function applyFilters() {
+  const q    = (eid('searchBox').value || '').toLowerCase();
+  const sort = eid('sortSel').value;
+  let cards  = Array.from(qsa('.card'));
+  let visible = 0;
+  cards.forEach(card => {
+    const cardSectors = (card.dataset.sectors || card.dataset.sector || '').split(',').filter(Boolean);
+    const sectorOk = activeSectors.size === 0 || cardSectors.some(s => activeSectors.has(s));
+    const ok = sectorOk && (!q || card.textContent.toLowerCase().includes(q));
+    card.classList.toggle('hidden', !ok);
+    if (ok) visible++;
+  });
+  eid('countPill').textContent = visible + ' haber';
+  const container = eid('cards-container');
+  const visCards  = cards.filter(c => !c.classList.contains('hidden'));
+  visCards.sort((a, b) => {
+    if (sort === 'score')  return parseFloat(b.dataset.score)  - parseFloat(a.dataset.score);
+    if (sort === 'date')   return (b.dataset.date  || '').localeCompare(a.dataset.date  || '');
+    if (sort === 'source') return (a.dataset.src   || '').localeCompare(b.dataset.src   || '');
+    return 0;
+  });
+  visCards.forEach(c => container.appendChild(c));
+}
+function toggleSector(s) {
+  const el = eid('spill-' + s);
+  if (activeSectors.has(s)) { activeSectors.delete(s); el.classList.remove('on'); }
+  else { activeSectors.add(s); el.classList.add('on'); }
+  applyFilters();
+}
+function clearSectors() {
+  activeSectors.clear();
+  qsa('.filt-pill').forEach(p => p.classList.remove('on'));
+  applyFilters();
+}
+applyFilters();
+</script>
+</body>
+</html>
